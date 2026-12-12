@@ -16,7 +16,7 @@ export default function Footer() {
         Back to Top
       </button>
 
-      <div className="flex items-center justify-center gap-4 mb-3">
+      <div className="flex flex-wrap items-center justify-center gap-4 mb-3">
         <a
           href={PERSONAL.github}
           target="_blank"
@@ -33,6 +33,22 @@ export default function Footer() {
           className="text-white/30 hover:text-sky-400 transition-colors font-semibold"
         >
           LinkedIn
+        </a>
+        <span className="text-white/15">·</span>
+        <a
+          href={PERSONAL.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white/30 hover:text-emerald-400 transition-colors font-semibold"
+        >
+          WhatsApp
+        </a>
+        <span className="text-white/15">·</span>
+        <a
+          href={`mailto:${PERSONAL.email}`}
+          className="text-white/30 hover:text-rose-400 transition-colors font-semibold"
+        >
+          Email
         </a>
       </div>
 

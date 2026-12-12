@@ -14,6 +14,7 @@ export const PERSONAL = {
   location: "Erode, Tamil Nadu, India",
   email: "muraliofficial68@gmail.com",
   phone: "+91 6383217328",
+  whatsapp: "https://wa.me/916383217328?text=Hi%20Murali%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect!",
   portfolio: "https://myself-murali.vercel.app/",
   github: "https://github.com/murali-a-dev",
   linkedin: "https://www.linkedin.com/in/murali6872",

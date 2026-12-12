@@ -54,18 +54,20 @@ function ProfileCard() {
         ))}
       </div>
 
-      {/* Social buttons */}
-      <div className="flex gap-2.5 mb-3">
+      {/* Social & Contact buttons */}
+      <div className="grid grid-cols-2 gap-2.5 mb-3">
         {[
-          { label: "GitHub",   href: PERSONAL.github   },
-          { label: "LinkedIn", href: PERSONAL.linkedin  },
+          { label: "GitHub",   href: PERSONAL.github,           external: true  },
+          { label: "LinkedIn", href: PERSONAL.linkedin,         external: true  },
+          { label: "WhatsApp", href: PERSONAL.whatsapp,         external: true  },
+          { label: "Email",    href: `mailto:${PERSONAL.email}`, external: false },
         ].map((s) => (
           <a
             key={s.label}
             href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center py-2.5 rounded-xl text-[12px] font-bold text-white/70 hover:text-white transition-all duration-200"
+            target={s.external ? "_blank" : undefined}
+            rel={s.external ? "noopener noreferrer" : undefined}
+            className="flex items-center justify-center py-2.5 rounded-xl text-[12px] font-bold text-white/75 hover:text-white transition-all duration-200"
             style={{ border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)" }}
           >
             {s.label}

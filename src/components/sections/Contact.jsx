@@ -14,9 +14,10 @@ function ContactInfoPanel() {
   const portfolioHost = new URL(PERSONAL.portfolio).hostname;
 
   const contacts = [
-    { icon: "📧", label: "Email",    value: PERSONAL.email,    href: `mailto:${PERSONAL.email}`, clickable: true  },
-    { icon: "📞", label: "Phone",    value: PERSONAL.phone,    href: `tel:${PERSONAL.phone}`,    clickable: true  },
-    { icon: "📍", label: "Location", value: PERSONAL.location, href: null,                       clickable: false },
+    { icon: "📧", label: "Email",    value: PERSONAL.email,    href: `mailto:${PERSONAL.email}`, clickable: true,  external: false },
+    { icon: "💬", label: "WhatsApp", value: PERSONAL.phone,    href: PERSONAL.whatsapp,          clickable: true,  external: true  },
+    { icon: "📞", label: "Phone",    value: PERSONAL.phone,    href: `tel:${PERSONAL.phone}`,    clickable: true,  external: false },
+    { icon: "📍", label: "Location", value: PERSONAL.location, href: null,                       clickable: false, external: false },
   ];
 
   return (
@@ -53,6 +54,8 @@ function ContactInfoPanel() {
             <Tag
               key={c.label}
               href={c.href || undefined}
+              target={c.external ? "_blank" : undefined}
+              rel={c.external ? "noopener noreferrer" : undefined}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${c.clickable ? "cursor-pointer hover:translate-x-1" : "cursor-default"}`}
               style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", textDecoration: "none" }}
             >
@@ -75,15 +78,17 @@ function ContactInfoPanel() {
       <AboutLabel text="Find Me On" />
       <div className="grid grid-cols-2 gap-2.5">
         {[
-          { label: "GitHub",   href: PERSONAL.github,    color: "rgba(255,255,255,0.75)", accent: "rgba(255,255,255,0.12)", full: false },
-          { label: "LinkedIn", href: PERSONAL.linkedin,  color: "#38BDF8",                accent: "rgba(56,189,248,0.22)",  full: false },
-          { label: `🌐  ${portfolioHost}`, href: PERSONAL.portfolio, color: "var(--color-primary-light)", accent: "rgba(var(--color-primary-light-rgb), 0.22)", full: true },
+          { label: "GitHub",   href: PERSONAL.github,            color: "rgba(255,255,255,0.75)", accent: "rgba(255,255,255,0.12)", full: false, external: true  },
+          { label: "LinkedIn", href: PERSONAL.linkedin,          color: "#38BDF8",                accent: "rgba(56,189,248,0.22)",  full: false, external: true  },
+          { label: "WhatsApp", href: PERSONAL.whatsapp,          color: "#25D366",                accent: "rgba(37,211,102,0.22)",  full: false, external: true  },
+          { label: "Email",    href: `mailto:${PERSONAL.email}`, color: "#f87171",                accent: "rgba(248,113,113,0.22)", full: false, external: false },
+          { label: `🌐  ${portfolioHost}`, href: PERSONAL.portfolio, color: "var(--color-primary-light)", accent: "rgba(var(--color-primary-light-rgb), 0.22)", full: true, external: true },
         ].map((s) => (
           <a
             key={s.label}
             href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={s.external ? "_blank" : undefined}
+            rel={s.external ? "noopener noreferrer" : undefined}
             className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-[12px] font-extrabold transition-all duration-200 hover:brightness-125 ${s.full ? "col-span-2" : ""}`}
             style={{ color: s.color, border: `1px solid ${s.accent}`, background: `${s.accent}55`, textDecoration: "none" }}
           >
