@@ -1,14 +1,39 @@
 @import "tailwindcss";
 
-/* ── Tailwind v4 Theme ─────────────────────── */
+/* ── Tailwind v4 Theme Tokens ──────────────── */
 @theme {
-  --color-primary:         #7c3aed;
-  --color-primary-dark:    #4c1d95;
-  --color-primary-light:   #a78bfa;
-  --color-primary-lightest:#ede9fe;
-  --color-bg:              #0f072a;
-  --color-text:            #ffffff;
-  --font-nunito:           "Nunito", sans-serif;
+  --color-primary:          var(--color-primary);
+  --color-primary-dark:     var(--color-primary-dark);
+  --color-primary-light:    var(--color-primary-light);
+  --color-primary-lightest: var(--color-primary-lightest);
+  --color-bg:               var(--color-bg);
+  --color-surface:          var(--color-surface);
+  --color-text:             var(--color-text);
+  --font-sans:              var(--font-sans);
+  --font-nunito:            var(--font-sans);
+}
+
+/* ── Default Theme Variables (Midnight Violet) ─ */
+:root {
+  --color-bg:               #0f072a;
+  --color-bg-secondary:     #160b3b;
+  --color-surface:          #1a0f3c;
+  --color-primary:          #7c3aed;
+  --color-primary-dark:     #4c1d95;
+  --color-primary-light:    #a78bfa;
+  --color-primary-lightest: #ede9fe;
+  --color-text:             #ffffff;
+  --color-text-muted:       #c4b5fd;
+
+  /* RGB channels for dynamic rgba() glass & glow effects */
+  --color-bg-rgb:           15, 7, 42;
+  --color-surface-rgb:      26, 15, 60;
+  --color-primary-rgb:      124, 58, 237;
+  --color-primary-dark-rgb: 76, 29, 149;
+  --color-primary-light-rgb:167, 139, 250;
+  --color-text-rgb:         255, 255, 255;
+
+  --font-sans:              "Nunito", sans-serif;
 }
 
 /* ── Base Reset ────────────────────────────── */
@@ -26,29 +51,30 @@
   }
 
   body {
-    font-family: "Nunito", sans-serif;
+    font-family: var(--font-sans);
     background: var(--color-bg);
     color: var(--color-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 }
 
 /* ── Global Keyframes ──────────────────────── */
 @keyframes drift1 {
-  0%,100% { transform: translate(0,0) scale(1); }
-  33%      { transform: translate(40px,-30px) scale(1.05); }
-  66%      { transform: translate(-20px,20px) scale(0.97); }
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, -30px) scale(1.05); }
+  66%      { transform: translate(-20px, 20px) scale(0.97); }
 }
 @keyframes drift2 {
-  0%,100% { transform: translate(0,0) scale(1); }
-  50%      { transform: translate(-50px,30px) scale(1.08); }
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-50px, 30px) scale(1.08); }
 }
 @keyframes drift3 {
-  0%,100% { transform: translate(0,0) scale(1); }
-  40%      { transform: translate(30px,-40px) scale(1.04); }
-  80%      { transform: translate(-30px,20px) scale(0.96); }
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%      { transform: translate(30px, -40px) scale(1.04); }
+  80%      { transform: translate(-30px, 20px) scale(0.96); }
 }
 @keyframes float-up {
   0%   { transform: translateY(100vh) scale(0); opacity: 0; }
@@ -57,11 +83,17 @@
   100% { transform: translateY(-20vh) scale(1); opacity: 0; }
 }
 @keyframes aurora-drift {
-  0%,100% { transform: translateX(-5%) scaleY(1); opacity: 0.6; }
+  0%, 100% { transform: translateX(-5%) scaleY(1); opacity: 0.6; }
   50%      { transform: translateX(5%) scaleY(2.5); opacity: 1; }
 }
-@keyframes hero-ring-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-@keyframes hero-dot-pulse  { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes hero-ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes hero-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
@@ -71,7 +103,7 @@
   100% { opacity: 0; transform: scale(2.2); }
 }
 @keyframes tl-pulse {
-  0%,100% { opacity: 1; }
+  0%, 100% { opacity: 1; }
   50%      { opacity: 0.4; }
 }
 @keyframes marquee {
@@ -79,60 +111,73 @@
   to   { transform: translateX(-50%); }
 }
 @keyframes ls-pulse {
-  0%,100% { box-shadow: 0 0 40px rgba(124,58,237,.7); }
-  50%      { box-shadow: 0 0 70px rgba(124,58,237,1); }
+  0%, 100% { box-shadow: 0 0 40px rgba(var(--color-primary-rgb), 0.7); }
+  50%      { box-shadow: 0 0 70px rgba(var(--color-primary-rgb), 1); }
 }
 @keyframes ls-spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 @keyframes blink {
-  0%,100% { opacity: 1; }
+  0%, 100% { opacity: 1; }
   50%      { opacity: 0; }
 }
 @keyframes pulse-dot {
-  0%,100% { opacity: 1; }
+  0%, 100% { opacity: 1; }
   50%      { opacity: 0.35; }
+}
+@keyframes popover-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* ── Scrollbar Styling ─────────────────────── */
-::-webkit-scrollbar       { width: 6px; }
-::-webkit-scrollbar-track { background: #0f072a; }
-::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #a78bfa; }
+::-webkit-scrollbar             { width: 6px; }
+::-webkit-scrollbar-track       { background: var(--color-bg); }
+::-webkit-scrollbar-thumb       { background: var(--color-primary); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary-light); }
 
 /* ── Selection Color ───────────────────────── */
 ::selection {
-  background: rgba(124, 58, 237, 0.4);
-  color: #fff;
+  background: rgba(var(--color-primary-rgb), 0.4);
+  color: var(--color-text);
 }
 
-/* ── Skill chip CSS hover (no JS useState needed) ── */
+/* ── Reusable Theme Utilities ──────────────── */
+.theme-glass {
+  background: rgba(var(--color-bg-rgb), 0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(var(--color-text-rgb), 0.1);
+}
+
+.theme-popover-in {
+  animation: popover-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Component Hover States ────────────────── */
 .skill-chip:hover {
   border-color: var(--chip-dim) !important;
   background: var(--chip-bg) !important;
-  color: #fff !important;
+  color: var(--color-text) !important;
   transform: translateY(-1px);
 }
 
-/* ── Skill card CSS hover ── */
 .skill-card:hover {
   border-color: var(--card-accent-dim) !important;
   transform: translateY(-4px);
 }
 
-/* ── Experience card CSS hover ── */
 .experience-card:hover .rounded-2xl {
-  border-color: rgba(124,58,237,0.45) !important;
+  border-color: rgba(var(--color-primary-rgb), 0.45) !important;
   transform: translateX(4px);
 }
 
-/* ── Respect reduced-motion for decorative animations ── */
+/* ── Reduced Motion Support ────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track    { animation: none !important; }
-  .hero-particle    { animation: none !important; }
+  .marquee-track { animation: none !important; }
+  .hero-particle { animation: none !important; }
 
-  /* Also pause orb drifts and aurora streaks */
   [style*="drift1"],
   [style*="drift2"],
   [style*="drift3"],

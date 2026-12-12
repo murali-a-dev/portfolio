@@ -50,7 +50,7 @@ export function HeroPhotoCard({ src, alt = "Murali A — Full-Stack Web Develope
           className="absolute rounded-3xl"
           style={{
             inset:      "-13px",
-            background: "linear-gradient(135deg, rgba(124,58,237,0.82), rgba(167,139,250,0.32), rgba(88,28,201,0.82))",
+            background: "linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.82), rgba(var(--color-primary-light-rgb), 0.32), rgba(var(--color-primary-dark-rgb), 0.82))",
             animation:  "photo-ring-spin 7s linear infinite",
             zIndex:     0,
           }}
@@ -61,7 +61,7 @@ export function HeroPhotoCard({ src, alt = "Murali A — Full-Stack Web Develope
           className="absolute rounded-3xl"
           style={{
             inset:           "-5px",
-            background:      "rgba(15, 7, 42, 0.88)",
+            background:      "rgba(var(--color-bg-rgb), 0.88)",
             backdropFilter:  "blur(4px)",
             zIndex:          1,
           }}
@@ -75,21 +75,21 @@ export function HeroPhotoCard({ src, alt = "Murali A — Full-Stack Web Develope
           <img
             src={src}
             alt={alt}
-            fetchPriority="high"
+            fetchpriority="high"
             loading="eager"
             className="w-full h-full object-cover"
             style={{ objectPosition: "center 26%", transform: "scale(1.08)", transformOrigin: "center 28%" }}
             onError={(e) => {
               e.target.style.display = "none";
               e.target.parentNode.style.background =
-                "linear-gradient(135deg,#1a0840,#0f072a)";
+                "linear-gradient(135deg, var(--color-surface), var(--color-bg))";
             }}
           />
           {/* Subtle bottom fade → blends into dark bg */}
           <div
             className="absolute bottom-0 left-0 right-0 h-14 rounded-b-3xl"
             style={{
-              background: "linear-gradient(to bottom, transparent, rgba(15,7,42,0.45))",
+              background: "linear-gradient(to bottom, transparent, rgba(var(--color-bg-rgb), 0.45))",
             }}
           />
         </div>
@@ -106,8 +106,8 @@ export function HeroPhotoCard({ src, alt = "Murali A — Full-Stack Web Develope
             className="absolute w-2.5 h-2.5 rounded-full"
             style={{
               ...pos,
-              background:  "#7c3aed",
-              boxShadow:   "0 0 14px rgba(124,58,237,0.9)",
+              background:  "var(--color-primary)",
+              boxShadow:   "0 0 14px rgba(var(--color-primary-rgb), 0.9)",
               zIndex:      3,
             }}
           />
@@ -120,9 +120,9 @@ export function HeroPhotoCard({ src, alt = "Murali A — Full-Stack Web Develope
             top:           "-14px",
             right:         "-8px",
             zIndex:        4,
-            background:    "rgba(124,58,237,0.94)",
-            border:        "1px solid rgba(167,139,250,0.42)",
-            boxShadow:     "0 4px 18px rgba(124,58,237,0.55)",
+            background:    "rgba(var(--color-primary-rgb), 0.94)",
+            border:        "1px solid rgba(var(--color-primary-light-rgb), 0.42)",
+            boxShadow:     "0 4px 18px rgba(var(--color-primary-rgb), 0.55)",
             backdropFilter:"blur(12px)",
             whiteSpace:    "nowrap",
           }}
@@ -139,7 +139,7 @@ export function HeroPhotoCard({ src, alt = "Murali A — Full-Stack Web Develope
             transform:     "translateX(-50%)",
             zIndex:        4,
             color:         "#34d399",
-            background:    "rgba(15,7,42,0.94)",
+            background:    "rgba(var(--color-bg-rgb), 0.94)",
             border:        "1px solid rgba(52,211,153,0.32)",
             backdropFilter:"blur(12px)",
             whiteSpace:    "nowrap",
@@ -173,7 +173,7 @@ export function AboutPhotoCircle({ src, alt = "Murali A" }) {
         className="absolute rounded-full pointer-events-none"
         style={{
           inset:     "-6px",
-          border:    "1.5px solid rgba(167,139,250,0.3)",
+          border:    "1.5px solid rgba(var(--color-primary-light-rgb), 0.3)",
           animation: "photo-ring-spin 8s linear infinite",
         }}
       />
@@ -182,8 +182,8 @@ export function AboutPhotoCircle({ src, alt = "Murali A" }) {
       <div
         className="w-28 h-28 rounded-full overflow-hidden"
         style={{
-          border:    "3px solid rgba(167,139,250,0.48)",
-          boxShadow: "0 0 28px rgba(124,58,237,0.6)",
+          border:    "3px solid rgba(var(--color-primary-light-rgb), 0.48)",
+          boxShadow: "0 0 28px rgba(var(--color-primary-rgb), 0.6)",
           position:  "relative",
           zIndex:    1,
         }}
@@ -197,7 +197,7 @@ export function AboutPhotoCircle({ src, alt = "Murali A" }) {
             /* Fallback: show "M" monogram if photo fails to load */
             e.target.style.display = "none";
             const parent = e.target.parentNode;
-            parent.style.background = "linear-gradient(135deg,#7c3aed,#4c1d95)";
+            parent.style.background = "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))";
             parent.style.display    = "flex";
             parent.style.alignItems = "center";
             parent.style.justifyContent = "center";

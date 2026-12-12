@@ -22,15 +22,15 @@ function ContactInfoPanel() {
   return (
     <div
       className="relative rounded-2xl overflow-hidden p-7"
-      style={{ border: "1px solid rgba(124,58,237,0.35)", background: "rgba(124,58,237,0.06)" }}
+      style={{ border: "1px solid rgba(var(--color-primary-rgb), 0.35)", background: "rgba(var(--color-primary-rgb), 0.06)" }}
     >
       <div
         className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ background: "linear-gradient(90deg,#7c3aed,#a78bfa,#7c3aed)", borderRadius: "20px 20px 0 0" }}
+        style={{ background: "linear-gradient(90deg, var(--color-primary), var(--color-primary-light), var(--color-primary))", borderRadius: "20px 20px 0 0" }}
       />
       <div
         className="absolute top-[-50px] right-[-50px] w-40 h-40 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle,rgba(124,58,237,0.2),transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(var(--color-primary-rgb), 0.2), transparent 70%)" }}
       />
 
       <AboutLabel text="Get In Touch" />
@@ -58,7 +58,7 @@ function ContactInfoPanel() {
             >
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center text-base flex-shrink-0"
-                style={{ background: "rgba(124,58,237,0.15)", border: "1px solid rgba(124,58,237,0.25)" }}
+                style={{ background: "rgba(var(--color-primary-rgb), 0.15)", border: "1px solid rgba(var(--color-primary-rgb), 0.25)" }}
               >
                 {c.icon}
               </div>
@@ -77,7 +77,7 @@ function ContactInfoPanel() {
         {[
           { label: "GitHub",   href: PERSONAL.github,    color: "rgba(255,255,255,0.75)", accent: "rgba(255,255,255,0.12)", full: false },
           { label: "LinkedIn", href: PERSONAL.linkedin,  color: "#38BDF8",                accent: "rgba(56,189,248,0.22)",  full: false },
-          { label: `🌐  ${portfolioHost}`, href: PERSONAL.portfolio, color: "#a78bfa", accent: "rgba(167,139,250,0.22)", full: true },
+          { label: `🌐  ${portfolioHost}`, href: PERSONAL.portfolio, color: "var(--color-primary-light)", accent: "rgba(var(--color-primary-light-rgb), 0.22)", full: true },
         ].map((s) => (
           <a
             key={s.label}
@@ -150,9 +150,9 @@ function ContactForm() {
     border:      "1px solid rgba(255,255,255,0.1)",
     borderRadius:"10px",
     padding:     "11px 14px",
-    color:       "#fff",
+    color:       "var(--color-text)",
     fontSize:    "13px",
-    fontFamily:  "Nunito, sans-serif",
+    fontFamily:  "var(--font-sans)",
     fontWeight:  600,
     outline:     "none",
     width:       "100%",
@@ -214,8 +214,8 @@ function ContactForm() {
         disabled={sending}
         className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-[13.5px] font-extrabold text-white transition-all duration-200 hover:scale-[1.02] active:scale-100 disabled:opacity-60"
         style={{
-          background:  "linear-gradient(135deg,#7c3aed,#4c1d95)",
-          boxShadow:   "0 4px 18px rgba(124,58,237,0.45)",
+          background:  "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))",
+          boxShadow:   "0 4px 18px rgba(var(--color-primary-rgb), 0.45)",
           border:      "none",
           cursor:      sending ? "wait" : "pointer",
         }}

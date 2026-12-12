@@ -26,7 +26,7 @@ export default function LoadingScreen({ onDone }) {
     <div
       className="fixed inset-0 z-[999] flex flex-col items-center justify-center"
       style={{
-        background:    "#0f072a",
+        background:    "var(--color-bg)",
         opacity:       fadeOut ? 0 : 1,
         transition:    "opacity 0.6s ease",
         pointerEvents: fadeOut ? "none" : "all",
@@ -37,8 +37,8 @@ export default function LoadingScreen({ onDone }) {
         <div
           className="w-20 h-20 rounded-full overflow-hidden"
           style={{
-            border:    "2.5px solid rgba(167,139,250,0.6)",
-            boxShadow: "0 0 40px rgba(124,58,237,0.7)",
+            border:    "2.5px solid rgba(var(--color-primary-light-rgb), 0.6)",
+            boxShadow: "0 0 40px rgba(var(--color-primary-rgb), 0.7)",
             animation: "ls-pulse 1.2s ease-in-out infinite",
           }}
         >
@@ -52,7 +52,7 @@ export default function LoadingScreen({ onDone }) {
         <div
           className="absolute inset-[-8px] rounded-full"
           style={{
-            border:    "1.5px solid rgba(167,139,250,0.3)",
+            border:    "1.5px solid rgba(var(--color-primary-light-rgb), 0.3)",
             animation: "ls-spin 3s linear infinite",
           }}
         />
@@ -61,7 +61,7 @@ export default function LoadingScreen({ onDone }) {
       <p
         className="text-2xl font-black mb-1"
         style={{
-          background:           "linear-gradient(135deg,#e2dcfc,#a78bfa,#7c3aed)",
+          background:           "linear-gradient(135deg, var(--color-primary-lightest), var(--color-primary-light), var(--color-primary))",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor:  "transparent",
           backgroundClip:       "text",
@@ -81,7 +81,7 @@ export default function LoadingScreen({ onDone }) {
           className="h-full rounded-full transition-all duration-100"
           style={{
             width:      `${progress}%`,
-            background: "linear-gradient(90deg,#7c3aed,#a78bfa)",
+            background: "linear-gradient(90deg, var(--color-primary), var(--color-primary-light))",
           }}
         />
       </div>

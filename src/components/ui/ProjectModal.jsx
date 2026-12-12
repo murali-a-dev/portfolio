@@ -10,19 +10,22 @@ export default function ProjectModal({ project, onClose }) {
     }
   }, [project]);
 
-  // Handle ESC key press and body scroll locking
+  // Handle ESC key press and lock background (html + body) scroll
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
     };
   }, [project, onClose]);
 
@@ -37,8 +40,8 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 sm:py-8 transition-all duration-300"
-      style={{ background: "rgba(10, 5, 25, 0.82)", backdropFilter: "blur(12px)" }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 sm:py-8 transition-all duration-300 overscroll-none"
+      style={{ background: "rgba(var(--color-bg-rgb), 0.82)", backdropFilter: "blur(12px)" }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -48,7 +51,7 @@ export default function ProjectModal({ project, onClose }) {
       <div
         className="relative w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] transition-all duration-300"
         style={{
-          background: "linear-gradient(170deg, rgba(26, 17, 56, 0.96) 0%, rgba(15, 7, 42, 0.98) 100%)",
+          background: "linear-gradient(170deg, rgba(var(--color-surface-rgb), 0.96) 0%, rgba(var(--color-bg-rgb), 0.98) 100%)",
           border: `1px solid ${project.accentDim}`,
           boxShadow: `0 24px 60px -12px rgba(0,0,0,0.7), 0 0 45px -5px ${project.accent}25`,
         }}
@@ -140,7 +143,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Modal Body Content (Scrollable) */}
-        <div className="p-5 sm:p-7 overflow-y-auto space-y-5 text-left custom-scrollbar flex-1">
+        <div className="p-5 sm:p-7 overflow-y-auto overscroll-contain space-y-5 text-left custom-scrollbar flex-1">
           {/* 1. ARCHITECTURE TAB */}
           {activeTab === "architecture" && (
             <div className="space-y-4">

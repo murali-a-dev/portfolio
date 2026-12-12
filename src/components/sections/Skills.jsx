@@ -92,7 +92,7 @@ function SkillsMarquee() {
             <span
               key={i}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-bold border border-white/10 whitespace-nowrap flex-shrink-0"
-              style={{ background: "rgba(124,58,237,0.08)", color: "rgba(255,255,255,0.6)" }}
+              style={{ background: "rgba(var(--color-primary-rgb), 0.08)", color: "rgba(255,255,255,0.6)" }}
             >
               {s.icon} {s.name}
             </span>

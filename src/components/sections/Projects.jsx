@@ -31,10 +31,10 @@ export default function Projects() {
       {/* Background ambient lighting */}
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] sm:w-[500px] md:w-[650px] h-[350px] rounded-full pointer-events-none blur-[140px] -z-10 opacity-25"
-        style={{ background: "radial-gradient(circle, #7c3aed 0%, #f97316 100%)" }}
+        style={{ background: "radial-gradient(circle, var(--color-primary) 0%, #f97316 100%)" }}
       />
 
-      <div className="max-w-6xl w-full mx-auto space-y-16">
+      <div className="max-w-7xl w-full mx-auto space-y-16">
         {/* Section Header */}
         <div>
           <SectionHeader label="Production Architectures" title="Featured Systems" />
@@ -43,15 +43,15 @@ export default function Projects() {
           </p>
         </div>
 
-        {/* Dual Flagship Project Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        {/* Flagship Project Showcase */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {PROJECTS.map((project) => (
             <div
               key={project.id}
               className="relative rounded-3xl overflow-hidden transition-all duration-300 flex flex-col justify-between group shadow-2xl"
               style={{
                 border:     `1px solid ${project.accentDim}`,
-                background: "linear-gradient(165deg, rgba(26, 17, 56, 0.85) 0%, rgba(13, 6, 36, 0.95) 100%)",
+                background: "linear-gradient(165deg, rgba(var(--color-surface-rgb), 0.85) 0%, rgba(var(--color-bg-rgb), 0.95) 100%)",
                 boxShadow:  `0 20px 50px -15px rgba(0,0,0,0.65), 0 0 35px -8px ${project.accent}22`,
               }}
             >
@@ -90,7 +90,7 @@ export default function Projects() {
                   <div
                     className="relative w-full rounded-2xl p-4 sm:p-6 mb-5 flex flex-col items-center justify-center border overflow-hidden transition-all duration-300 group-hover:border-white/20"
                     style={{
-                      background: `radial-gradient(circle at center, ${project.accent}18 0%, rgba(10, 4, 28, 0.7) 80%)`,
+                      background: `radial-gradient(circle at center, ${project.accent}18 0%, rgba(var(--color-bg-rgb), 0.7) 80%)`,
                       borderColor: "rgba(255,255,255,0.08)",
                     }}
                   >
@@ -124,7 +124,7 @@ export default function Projects() {
                           >
                             <span className="text-sm sm:text-base">{portal.icon}</span>
                             <div className="text-left sm:text-center min-w-0">
-                              <span className="text-[10.5px] font-extrabold text-white/90 group-hover/p:text-violet-300 transition-colors block truncate">
+                              <span className="text-[10.5px] font-extrabold text-white/90 group-hover/p:text-primary-light transition-colors block truncate">
                                 {portal.badge}
                               </span>
                               <span className="text-[9px] text-white/45 block truncate">
@@ -242,14 +242,14 @@ export default function Projects() {
           <div
             className="relative rounded-3xl p-6 sm:p-8 lg:p-10 overflow-hidden border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl transition-all duration-300"
             style={{
-              background: "linear-gradient(135deg, rgba(28, 18, 62, 0.7) 0%, rgba(15, 7, 42, 0.9) 100%)",
-              borderColor: "rgba(167, 139, 250, 0.25)",
-              boxShadow: "0 20px 50px -15px rgba(0,0,0,0.6), 0 0 40px -10px rgba(124,58,237,0.18)",
+              background: "linear-gradient(135deg, rgba(var(--color-surface-rgb), 0.7) 0%, rgba(var(--color-bg-rgb), 0.9) 100%)",
+              borderColor: "rgba(var(--color-primary-light-rgb), 0.25)",
+              boxShadow: "0 20px 50px -15px rgba(0,0,0,0.6), 0 0 40px -10px rgba(var(--color-primary-rgb), 0.18)",
             }}
           >
             <div
               className="absolute -top-20 -right-20 w-60 h-60 rounded-full pointer-events-none blur-3xl opacity-20"
-              style={{ background: "#7c3aed" }}
+              style={{ background: "var(--color-primary)" }}
             />
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 text-center sm:text-left relative z-10">
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center flex-shrink-0 p-3.5 shadow-inner">
@@ -258,7 +258,7 @@ export default function Projects() {
                 </svg>
               </div>
               <div className="space-y-1.5 max-w-xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10.5px] font-extrabold uppercase tracking-widest text-violet-300 bg-violet-500/15 border border-violet-500/25">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10.5px] font-extrabold uppercase tracking-widest text-primary-light bg-primary/15 border border-primary/25">
                   <span>✦</span>
                   <span>More Repositories & Code</span>
                 </div>
@@ -277,8 +277,8 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-[13px] font-extrabold text-white transition-all duration-200 hover:scale-105 active:scale-95 shadow-xl w-full sm:w-auto cursor-pointer"
                 style={{
-                  background: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
-                  boxShadow: "0 8px 24px -4px rgba(124, 58, 237, 0.45)",
+                  background: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
+                  boxShadow: "0 8px 24px -4px rgba(var(--color-primary-rgb), 0.45)",
                 }}
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">

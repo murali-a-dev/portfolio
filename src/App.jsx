@@ -26,12 +26,12 @@ export default function App() {
 
       <div
         style={{
-          background:  "#0f072a",
-          color:       "#ffffff",
+          background:  "var(--color-bg)",
+          color:       "var(--color-text)",
           minHeight:   "100vh",
-          fontFamily:  "'Nunito', sans-serif",
+          fontFamily:  "var(--font-sans)",
           visibility:  loading ? "hidden" : "visible",
-          transition:  "background 0.5s ease",
+          transition:  "background 0.4s ease, color 0.3s ease",
         }}
       >
         <Navbar />

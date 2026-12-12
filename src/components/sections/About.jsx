@@ -10,17 +10,17 @@ function ProfileCard() {
   return (
     <div
       className="relative rounded-2xl overflow-hidden text-center p-8"
-      style={{ border: "1px solid rgba(124,58,237,0.35)", background: "rgba(124,58,237,0.06)" }}
+      style={{ border: "1px solid rgba(var(--color-primary-rgb), 0.35)", background: "rgba(var(--color-primary-rgb), 0.06)" }}
     >
       {/* Top shimmer bar */}
       <div
         className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ background: "linear-gradient(90deg,#7c3aed,#a78bfa,#7c3aed)", borderRadius: "22px 22px 0 0" }}
+        style={{ background: "linear-gradient(90deg, var(--color-primary), var(--color-primary-light), var(--color-primary))", borderRadius: "22px 22px 0 0" }}
       />
       {/* Background glow */}
       <div
         className="absolute top-[-40px] left-1/2 -translate-x-1/2 w-44 h-44 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle,rgba(124,58,237,0.22),transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(var(--color-primary-rgb), 0.22), transparent 70%)" }}
       />
 
       <AboutPhotoCircle src={muraliPhoto} alt="Murali A" />
@@ -28,7 +28,7 @@ function ProfileCard() {
       <p className="text-[20px] font-black text-white mb-1">{PERSONAL.name}</p>
       <span
         className="inline-block text-[11px] font-bold px-4 py-1 rounded-full mb-5"
-        style={{ color: "#a78bfa", background: "rgba(124,58,237,0.15)", border: "1px solid rgba(167,139,250,0.25)" }}
+        style={{ color: "var(--color-primary-light)", background: "rgba(var(--color-primary-rgb), 0.15)", border: "1px solid rgba(var(--color-primary-light-rgb), 0.25)" }}
       >
         {PERSONAL.role}
       </span>
@@ -45,7 +45,7 @@ function ProfileCard() {
           <div key={item.icon} className="flex items-center gap-3 text-[12px] text-white/62 font-semibold">
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center text-sm flex-shrink-0"
-              style={{ background: "rgba(124,58,237,0.14)" }}
+              style={{ background: "rgba(var(--color-primary-rgb), 0.14)" }}
             >
               {item.icon}
             </div>
@@ -110,18 +110,18 @@ export default function About() {
             >
               <AboutLabel text="Bio" />
               <p className="text-[13.5px] text-white/62 leading-[1.85]">
-                I'm a <span className="text-purple-400 font-bold">Full-Stack Web Developer</span> with{" "}
-                <span className="text-purple-400 font-bold">2+ years</span> of experience building
+                I'm a <span className="text-primary-light font-bold">Full-Stack Web Developer</span> with{" "}
+                <span className="text-primary-light font-bold">2+ years</span> of experience building
                 high-performance web architectures and fluid user experiences. My core stack revolves around{" "}
-                <span className="text-purple-400 font-bold">React.js</span>,{" "}
-                <span className="text-purple-400 font-bold">Vue 3</span>,{" "}
-                <span className="text-purple-400 font-bold">Tailwind CSS v4</span>, and{" "}
-                <span className="text-purple-400 font-bold">Node.js</span> — backed by{" "}
-                <span className="text-purple-400 font-bold">Firebase</span> for scalable cloud infrastructure.
+                <span className="text-primary-light font-bold">React.js</span>,{" "}
+                <span className="text-primary-light font-bold">Vue 3</span>,{" "}
+                <span className="text-primary-light font-bold">Tailwind CSS v4</span>, and{" "}
+                <span className="text-primary-light font-bold">Node.js</span> — backed by{" "}
+                <span className="text-primary-light font-bold">Firebase</span> for scalable cloud infrastructure.
                 <br /><br />
                 I care deeply about the intersection of performance and design — writing code that is both
                 maintainable and visually expressive. When I'm not engineering systems at{" "}
-                <span className="text-purple-400 font-bold">BMTechnovations</span>, I'm exploring new frontend
+                <span className="text-primary-light font-bold">BMTechnovations</span>, I'm exploring new frontend
                 patterns, building side projects, or sharpening my design sensibility through photography.
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function About() {
                 {ACHIEVEMENTS.map((a) => (
                   <div
                     key={a.title}
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-default transition-all duration-200 hover:border-purple-500/30"
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-default transition-all duration-200 hover:border-primary/30"
                     style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)" }}
                   >
                     <span className="text-[22px] flex-shrink-0">{a.emoji}</span>

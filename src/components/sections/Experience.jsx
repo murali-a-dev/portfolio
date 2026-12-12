@@ -8,11 +8,11 @@ function TimelineCard({ job }) {
       <div className="absolute -left-[33px] top-5 w-4 h-4 flex items-center justify-center">
         {job.current ? (
           <>
-            <span className="absolute w-4 h-4 rounded-full" style={{ background: "#7c3aed", border: "2px solid #a78bfa" }} />
-            <span className="absolute w-4 h-4 rounded-full" style={{ border: "1.5px solid rgba(167,139,250,0.45)", animation: "tl-ripple 2s ease-out infinite" }} />
+            <span className="absolute w-4 h-4 rounded-full" style={{ background: "var(--color-primary)", border: "2px solid var(--color-primary-light)" }} />
+            <span className="absolute w-4 h-4 rounded-full" style={{ border: "1.5px solid rgba(var(--color-primary-light-rgb), 0.45)", animation: "tl-ripple 2s ease-out infinite" }} />
           </>
         ) : (
-          <span className="w-3.5 h-3.5 rounded-full" style={{ background: "#0f072a", border: "2px solid #7c3aed" }} />
+          <span className="w-3.5 h-3.5 rounded-full" style={{ background: "var(--color-bg)", border: "2px solid var(--color-primary)" }} />
         )}
       </div>
 
@@ -28,7 +28,7 @@ function TimelineCard({ job }) {
           <p className="text-[15px] font-black text-white">{job.role}</p>
           <span
             className="text-[11px] font-bold px-3 py-1 rounded-full whitespace-nowrap"
-            style={{ color: "#a78bfa", background: "rgba(124,58,237,0.12)", border: "1px solid rgba(167,139,250,0.2)" }}
+            style={{ color: "var(--color-primary-light)", background: "rgba(var(--color-primary-rgb), 0.12)", border: "1px solid rgba(var(--color-primary-light-rgb), 0.2)" }}
           >
             {job.period}
           </span>
@@ -57,7 +57,7 @@ function TimelineCard({ job }) {
         <ul className="m-0 p-0 list-none flex flex-col gap-2">
           {job.highlights.map((h, i) => (
             <li key={i} className="flex items-start gap-2.5 text-[12.5px] text-white/62 leading-relaxed">
-              <span className="w-[5px] h-[5px] rounded-full flex-shrink-0 mt-[7px]" style={{ background: "#7c3aed" }} />
+              <span className="w-[5px] h-[5px] rounded-full flex-shrink-0 mt-[7px]" style={{ background: "var(--color-primary)" }} />
               {h}
             </li>
           ))}
@@ -88,7 +88,7 @@ export default function Experience() {
             className="absolute left-[7px] top-2 w-[2px] rounded-full"
             style={{
               bottom: "2rem",
-              background: "linear-gradient(to bottom, #7c3aed 0%, rgba(124,58,237,0.12) 100%)",
+              background: "linear-gradient(to bottom, var(--color-primary) 0%, rgba(var(--color-primary-rgb), 0.12) 100%)",
             }}
           />
           <div className="flex flex-col gap-8">

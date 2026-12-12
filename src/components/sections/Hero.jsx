@@ -64,7 +64,7 @@ function Typewriter({ texts, speed = 80, pause = 2000 }) {
   return (
     <span>
       {display}
-      <span style={{ color: "#a78bfa", animation: "blink .7s steps(1) infinite" }}>|</span>
+      <span style={{ color: "var(--color-primary-light)", animation: "blink .7s steps(1) infinite" }}>|</span>
     </span>
   );
 }
@@ -78,10 +78,10 @@ const ROLES = [
 ];
 
 const ORBS = [
-  { w: 520, h: 520, top: "-100px", left: "-80px",  color: "rgba(124,58,237,0.22)", anim: "drift1 12s" },
-  { w: 400, h: 400, top: "8%",     right: "-60px", color: "rgba(88,28,201,0.17)",  anim: "drift2 15s" },
-  { w: 320, h: 320, bottom: "5%",  left: "18%",    color: "rgba(167,139,250,0.12)",anim: "drift3 18s" },
-  { w: 260, h: 260, bottom: "20%", right: "8%",    color: "rgba(109,40,217,0.14)", anim: "drift1 14s reverse" },
+  { w: 520, h: 520, top: "-100px", left: "-80px",  color: "rgba(var(--color-primary-rgb), 0.22)", anim: "drift1 12s" },
+  { w: 400, h: 400, top: "8%",     right: "-60px", color: "rgba(var(--color-primary-dark-rgb), 0.22)",  anim: "drift2 15s" },
+  { w: 320, h: 320, bottom: "5%",  left: "18%",    color: "rgba(var(--color-primary-light-rgb), 0.12)",anim: "drift3 18s" },
+  { w: 260, h: 260, bottom: "20%", right: "8%",    color: "rgba(var(--color-primary-rgb), 0.14)", anim: "drift1 14s reverse" },
 ];
 
 const AURORAS = [
@@ -94,12 +94,12 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center px-4 pb-24 pt-8 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center px-4 pb-24 pt-12 sm:pt-10 overflow-hidden"
     >
       {/* Base gradient */}
       <div
         className="absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 80% 60% at 50% 0%, #1a0840 0%, #0f072a 60%, #080318 100%)" }}
+        style={{ background: "radial-gradient(ellipse 80% 60% at 50% 0%, var(--color-bg-secondary) 0%, var(--color-bg) 65%, var(--color-bg) 100%)" }}
       />
 
       {/* Aurora streaks */}
@@ -109,7 +109,7 @@ export default function Hero() {
           className="absolute pointer-events-none"
           style={{
             top: a.top, left: "-10%", width: "120%", height: "2px",
-            background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.15),rgba(124,58,237,0.25),rgba(167,139,250,0.15),transparent)",
+            background: "linear-gradient(90deg,transparent,rgba(var(--color-primary-light-rgb), 0.15),rgba(var(--color-primary-rgb), 0.25),rgba(var(--color-primary-light-rgb), 0.15),transparent)",
             filter: "blur(6px)", opacity: a.opacity,
             animation: `aurora-drift 8s ease-in-out ${a.delay} infinite`,
           }}
@@ -139,7 +139,7 @@ export default function Hero() {
           style={{
             width: `${p.size}px`, height: `${p.size}px`,
             left: `${p.left}%`,
-            background: "rgba(167,139,250,0.6)",
+            background: "rgba(var(--color-primary-light-rgb), 0.6)",
             animation: `float-up ${p.duration}s ${p.delay}s linear infinite`,
             opacity: p.opacity,
           }}
@@ -155,7 +155,7 @@ export default function Hero() {
           {/* Available badge */}
           <div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold mb-5 border"
-            style={{ borderColor: "rgba(167,139,250,0.3)", color: "#a78bfa", background: "rgba(124,58,237,0.12)", letterSpacing: "0.1em" }}
+            style={{ borderColor: "rgba(var(--color-primary-light-rgb), 0.3)", color: "var(--color-primary-light)", background: "rgba(var(--color-primary-rgb), 0.12)", letterSpacing: "0.1em" }}
           >
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#34d399" }} />
             OPEN TO OPPORTUNITIES · ERODE, TN
@@ -167,7 +167,7 @@ export default function Hero() {
             className="font-black mb-3 leading-none tracking-tight"
             style={{
               fontSize: "clamp(2.8rem, 7vw, 5rem)",
-              background: "linear-gradient(135deg, #e2dcfc 0%, #a78bfa 40%, #7c3aed 100%)",
+              background: "linear-gradient(135deg, var(--color-primary-lightest) 0%, var(--color-primary-light) 40%, var(--color-primary) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
@@ -195,7 +195,7 @@ export default function Hero() {
             <a
               href="#projects"
               className="group flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-white text-[13px] transition-all duration-300 hover:scale-105 active:scale-95"
-              style={{ background: "linear-gradient(135deg,#7c3aed,#4c1d95)", boxShadow: "0 4px 22px rgba(124,58,237,0.5)" }}
+              style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))", boxShadow: "0 4px 22px rgba(var(--color-primary-rgb), 0.5)" }}
             >
               🚀 View Projects
               <svg xmlns="http://www.w3.org/2000/svg" width={13} height={13} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} className="group-hover:translate-x-1 transition-transform">
@@ -251,8 +251,8 @@ export default function Hero() {
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col items-center p-3.5 rounded-xl border hover:border-purple-400/30 transition-colors"
-                style={{ border: "1px solid rgba(255,255,255,0.08)", background: "rgba(124,58,237,0.08)" }}
+                className="flex flex-col items-center p-3.5 rounded-xl border hover:border-primary-light/30 transition-colors"
+                style={{ border: "1px solid rgba(255,255,255,0.08)", background: "rgba(var(--color-primary-rgb), 0.08)" }}
               >
                 <span className="text-2xl font-black text-white mb-1">
                   <AnimatedNumber target={stat.value} suffix={stat.suffix} />
